@@ -7,11 +7,10 @@
 
 "use client";
 
-import CoupangBanner from "./CoupangBanner";
 import { useEffect } from "react";
 
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "ca-pub-6029964277117053";
-// 2026-10-30 방향 전환: 애드센스 승인 대신 검색 유입 + 쿠팡 파트너스로 수익을 낸다.
+// 2026-12-05: 쿠팡 배너를 걷고 애드센스 재신청을 준비한다. 승인 전에는 슬롯을 꺼 둔다.
 // 미승인 상태의 애드센스 슬롯은 광고 없이 336px 빈칸만 남겨 본문을 밀어내므로 슬롯만 끈다.
 // 로더 스크립트(layout)와 ads.txt는 그대로 둔다 — 다시 신청할 때 이 값만 true로.
 const ADSENSE_SLOTS_ON = false;
@@ -58,27 +57,15 @@ function AdSenseSlot({ slot }: { slot: string }) {
   );
 }
 
-// 아래쪽(두 번째) 자리의 slot 이름. 여기에는 추천 배너, 나머지 위쪽 자리에는 골드박스 배너가 나온다.
-// 계산기 해설 끝·가이드 중간·홈 맨 아래·경조사 문구 목록 끝(`${adSlot}-2`)·허브 노트 목록 아래.
-const LOWER_SLOT = /^(calc-mid|guide-mid-article|home-bottom|hub-home-below-notes)$|-2$/;
-
-// 광고 자리 하나 = 쿠팡 파트너스 배너 + 애드센스 슬롯.
-// 2026-10-30부터 긴 페이지는 배너 두 개(위·중간). 셋 이상 나오게 되면 coupang={false}로 끌 것.
-// 2026-11-07부터 위쪽은 골드박스, 아래쪽은 추천 배너. slot 이름으로 못 가를 때는 banner로 지정한다.
+// 광고 자리 하나 = 애드센스 슬롯.
+// 2026-12-05 사용자 결정: 쿠팡 파트너스 배너를 전부 걷었다(효과가 없었고, 애드센스 재신청을 준비한다).
+// coupang · banner 는 예전 호출부가 넘기던 값이라 형만 남겨 둔다 — 지금은 쓰지 않는다.
 export default function AdSlot({
   slot,
-  coupang = true,
-  banner,
 }: {
   slot: string;
   coupang?: boolean;
   banner?: "goldbox" | "recommend";
 }) {
-  const kind = banner ?? (LOWER_SLOT.test(slot) ? "recommend" : "goldbox");
-  return (
-    <>
-      {coupang && <CoupangBanner kind={kind} />}
-      <AdSenseSlot slot={slot} />
-    </>
-  );
+  return <AdSenseSlot slot={slot} />;
 }

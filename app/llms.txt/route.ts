@@ -33,7 +33,7 @@ ${GUIDE_LINES}
 
 ## 더 보기
 - [편집 원칙과 근거 자료](${SITE_URL}/editorial)
-- [생활반장 허브 — 18개 노트 전체](https://lifebanjang.com)
+- [생활반장 허브 — 19개 노트 전체](https://lifebanjang.com)
 - [기준값 모음 — 고시값과 적용 시기](https://lifebanjang.com/standards)
 
 ## 인용할 때
