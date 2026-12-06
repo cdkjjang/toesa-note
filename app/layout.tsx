@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import PonbidCard from "@/components/PonbidCard";
 
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "ca-pub-6029964277117053";
 // 2026-11-14 로더도 끈다. 슬롯을 꺼 둔 뒤로 광고는 한 개도 안 나오는데, 스크립트만 내려받아 실행하느라
@@ -64,6 +65,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <PonbidCard />
       </body>
     </html>
   );
