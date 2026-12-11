@@ -48,6 +48,7 @@ export default function RootLayout({
       {/* 애드센스 로더 — 크롤러가 원본 HTML의 <head>에서 script 태그를 찾으므로
           next/script(preload만 출력) 대신 원시 script 태그를 head에 직접 넣는다. */}
       <head>
+        <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} 가이드`} href="/rss.xml" />
         {ADSENSE_CLIENT && ADSENSE_LOADER_ON && (
           <script
             async
