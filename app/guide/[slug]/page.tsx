@@ -177,8 +177,26 @@ export default async function GuidePage({ params }: Props) {
       {/* 광고 자리 — 도입부 바로 뒤. 본문 중간(두 번째 섹션 뒤)에 두니 스크롤을 한참 내려야 보였다. */}
       <AdSlot slot="guide-in-article" />
 
+      {/* 목차 — 2026-12-15 벤치마킹(긴 글은 목차로 바로 건너뛴다). 허브와 같은 모양.
+          섹션 4개 이상일 때만. 링크 글자는 소제목뿐이라 링크 비율(6장 25%)에 거의 영향이 없다. */}
+      {guide.sections.length >= 4 && (
+        <nav aria-label="목차" className="mt-8 rounded-xl border border-border-soft bg-card px-5 py-4">
+          <p className="text-sm font-extrabold text-muted">이 글의 순서</p>
+          <ol className="mt-2 space-y-1 text-[15px] leading-relaxed">
+            {guide.sections.map((section, i) => (
+              <li key={section.heading} className="flex gap-2">
+                <span aria-hidden className="tabular-nums text-muted">{i + 1}.</span>
+                <a href={`#s${i + 1}`} className="py-0.5 hover:text-accent hover:underline">
+                  {section.heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
       {guide.sections.map((section, i) => (
-        <section key={section.heading} className="mt-12">
+        <section key={section.heading} id={`s${i + 1}`} className="mt-12 scroll-mt-20">
           <p className="text-sm font-extrabold tabular-nums text-accent">
             {String(i + 1).padStart(2, "0")}
           </p>
