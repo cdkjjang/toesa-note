@@ -97,3 +97,26 @@ body {
 .nav-scroll a:focus-visible {
   outline-offset: -2px;
 }
+
+/*
+ * 인쇄(2026-12-15) — 체크리스트·계산 결과를 종이나 PDF로 뽑을 때 본문만 남긴다.
+ * 머리·바닥 메뉴, 소개 카드, 광고 자리, 목차, 버튼은 화면에서만 쓰는 것이라 뺀다.
+ */
+@media print {
+  body > header,
+  body > footer,
+  body > aside,
+  body > a[href="#main"],
+  ins.adsbygoogle,
+  nav[aria-label="목차"],
+  button {
+    display: none !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  a {
+    text-decoration: none;
+  }
+}
