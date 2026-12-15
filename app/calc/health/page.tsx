@@ -249,7 +249,7 @@ export default function HealthPage() {
         ]}
         sources={[
           { label: "국민건강보험공단 (고객센터 1577-1000)", href: "https://www.nhis.or.kr" },
-          { label: "건보공단 지역보험료 모의계산", href: "https://www.nhis.or.kr/nhis/policy/wbhadi01500m01.do" },
+          { label: "건보공단 보험료 모의계산", href: "https://www.nhis.or.kr/nhis/minwon/initCtrbCalcView.do" },
           { label: "국가법령정보센터", href: "https://www.law.go.kr" },
           { label: "실업급여 계산기", href: "/calc/benefit" },
         ]}
