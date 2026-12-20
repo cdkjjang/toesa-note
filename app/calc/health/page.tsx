@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CalcGuides from "@/components/CalcGuides";
 import NextStep from "@/components/NextStep";
+import AppInterest from "@/components/AppInterest";
 import RelatedTools from "@/components/RelatedTools";
 import Link from "next/link";
 import HealthCalculator from "@/components/HealthCalculator";
@@ -78,6 +79,8 @@ export default function HealthPage() {
       <AdSlot slot="health-below-tool" />
 
       <NextStep calc="/calc/health" />
+
+      <AppInterest from="health" what="임의계속가입 신청 마감" />
 
       <section className="mt-10 space-y-4 text-[15px] leading-relaxed">
         <h2 className="text-xl font-bold">

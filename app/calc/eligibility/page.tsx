@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CalcGuides from "@/components/CalcGuides";
 import NextStep from "@/components/NextStep";
+import AppInterest from "@/components/AppInterest";
 import RelatedTools from "@/components/RelatedTools";
 import Link from "next/link";
 import EligibilityCalculator from "@/components/EligibilityCalculator";
@@ -83,6 +84,8 @@ export default function EligibilityPage() {
       <AdSlot slot="eligibility-below-tool" />
 
       <NextStep calc="/calc/eligibility" />
+
+      <AppInterest from="eligibility" what="실업급여 신청 마감" />
 
       <section className="mt-10 space-y-4 text-[15px] leading-relaxed">
         <h2 className="text-xl font-bold">네 가지를 모두 만족해야 합니다</h2>

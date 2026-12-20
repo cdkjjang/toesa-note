@@ -56,6 +56,8 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
+        {/* Vercel 방문 통계(쿠키 없음) — 앱 수요 검증의 조회수를 센다. 2026-12-20. 개인정보처리방침 3절에 고지돼 있다. */}
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:font-bold focus:shadow">
