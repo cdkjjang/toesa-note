@@ -3,12 +3,13 @@ import {
   APPLY_WINDOW_MONTHS,
   HEALTH_RATE_EMPLOYEE,
   HEALTH_RATE_TOTAL,
-  LONG_TERM_CARE_RATE,
+  LONG_TERM_CARE_RATE_BY_YEAR,
   MAX_MONTHS,
   REQUIRED_ENROLLED_MONTHS,
   applyDeadline,
   calcHealthInsurance,
   daysUntil,
+  longTermCareRateFor,
   type HealthInput,
 } from "./health-insurance";
 
@@ -21,8 +22,10 @@ describe("고시값 고정 (2026년)", () => {
     expect(HEALTH_RATE_EMPLOYEE * 2).toBeCloseTo(HEALTH_RATE_TOTAL, 10);
   });
 
-  it("장기요양 13.14%", () => {
-    expect(LONG_TERM_CARE_RATE).toBe(0.1314);
+  it("장기요양 2026년 13.14% · 2027년 13.90%, 1월 1일에 바뀐다", () => {
+    expect(LONG_TERM_CARE_RATE_BY_YEAR).toEqual({ 2026: 0.1314, 2027: 0.139 });
+    expect(longTermCareRateFor(new Date(2026, 11, 31))).toBe(0.1314);
+    expect(longTermCareRateFor(new Date(2027, 0, 1))).toBe(0.139);
   });
 
   it("임의계속 최대 36개월, 요건 12개월, 신청 창 2개월", () => {
@@ -32,6 +35,9 @@ describe("고시값 고정 (2026년)", () => {
   });
 });
 
+// 요율이 해마다 바뀌므로 금액을 리터럴로 고정한 테스트는 날짜도 고정한다.
+const Y2026 = new Date(2026, 11, 1);
+
 const base: HealthInput = {
   averageMonthlyWage: 3_500_000,
   enrolledMonths: 24,
@@ -40,7 +46,7 @@ const base: HealthInput = {
 
 describe("임의계속가입 보험료", () => {
   it("보수월액 350만원이면 월 14만원대", () => {
-    const r = calcHealthInsurance(base);
+    const r = calcHealthInsurance(base, Y2026);
     // 3,500,000 × 3.595% = 125,825 → 125,820
     expect(r.health).toBe(125_820);
     // 125,820 × 13.14% = 16,532.7 → 16,530
@@ -49,41 +55,41 @@ describe("임의계속가입 보험료", () => {
   });
 
   it("36개월치 총액을 보여준다", () => {
-    const r = calcHealthInsurance(base);
+    const r = calcHealthInsurance(base, Y2026);
     expect(r.maxTotal).toBe(142_350 * 36);
   });
 
   it("직장가입자 시절 급여에서 빠지던 금액과 같다", () => {
     // 사업주 부담분이 없어 본인부담분만 낸다 = 재직 중과 동일
-    const r = calcHealthInsurance(base);
+    const r = calcHealthInsurance(base, Y2026);
     const whileEmployed =
       Math.floor((3_500_000 * HEALTH_RATE_EMPLOYEE) / 10) * 10;
     expect(r.health).toBe(whileEmployed);
   });
 
   it("12개월을 채우면 자격이 있다", () => {
-    expect(calcHealthInsurance({ ...base, enrolledMonths: 12 }).qualified).toBe(true);
+    expect(calcHealthInsurance({ ...base, enrolledMonths: 12 }, Y2026).qualified).toBe(true);
   });
 
   it("11개월이면 자격이 없고 몇 달 모자란지 알려준다", () => {
-    const r = calcHealthInsurance({ ...base, enrolledMonths: 11 });
+    const r = calcHealthInsurance({ ...base, enrolledMonths: 11 }, Y2026);
     expect(r.qualified).toBe(false);
     expect(r.monthsShort).toBe(1);
   });
 
   it("피부양자가 가능하면 그쪽이 우선임을 표시한다", () => {
-    const r = calcHealthInsurance({ ...base, canBeDependent: true });
+    const r = calcHealthInsurance({ ...base, canBeDependent: true }, Y2026);
     expect(r.dependentFirst).toBe(true);
   });
 
   it("보수가 0이면 보험료도 0", () => {
-    const r = calcHealthInsurance({ ...base, averageMonthlyWage: 0 });
+    const r = calcHealthInsurance({ ...base, averageMonthlyWage: 0 }, Y2026);
     expect(r.monthly).toBe(0);
   });
 
   it("보수월액이 높을수록 보험료가 비례해 오른다", () => {
-    const a = calcHealthInsurance({ ...base, averageMonthlyWage: 3_000_000 });
-    const b = calcHealthInsurance({ ...base, averageMonthlyWage: 6_000_000 });
+    const a = calcHealthInsurance({ ...base, averageMonthlyWage: 3_000_000 }, Y2026);
+    const b = calcHealthInsurance({ ...base, averageMonthlyWage: 6_000_000 }, Y2026);
     expect(b.monthly).toBeGreaterThan(a.monthly * 1.9);
   });
 });

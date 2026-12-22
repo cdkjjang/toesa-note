@@ -40,8 +40,22 @@ export const HEALTH_RATE_EMPLOYEE = 0.03595;
 /** 총 건강보험료율 (노사 합계) — 화면에 근거로 표시 */
 export const HEALTH_RATE_TOTAL = 0.0719;
 
-/** 장기요양보험료율 — 건강보험료 대비 13.14%, 2026년 */
-export const LONG_TERM_CARE_RATE = 0.1314;
+/**
+ * 장기요양보험료율(건강보험료 대비) — 연도별. 급여노트 `lib/insurance.ts`와 같은 표여야 한다.
+ * 2027년분은 2026-10-30 장기요양위원회 결정(복지부 보도자료 list_no=1492396).
+ * ⚠️ 2026-12-22 현재 시행령 제4조 개정은 공포 전 — 공포되면 값을 한 번 대조할 것.
+ */
+export const LONG_TERM_CARE_RATE_BY_YEAR = {
+  2026: 0.1314, // 0.9448% ÷ 7.19%
+  2027: 0.139, // 0.9994% ÷ 7.19%
+} as const;
+
+/** 주어진 시점(기본: 오늘)에 적용되는 장기요양보험료율 */
+export function longTermCareRateFor(base: Date = new Date()): number {
+  return base.getFullYear() >= 2027
+    ? LONG_TERM_CARE_RATE_BY_YEAR[2027]
+    : LONG_TERM_CARE_RATE_BY_YEAR[2026];
+}
 
 /** 임의계속가입 최대 기간 (개월) */
 export const MAX_MONTHS = 36;
@@ -86,10 +100,10 @@ export interface HealthResult {
   dependentFirst: boolean;
 }
 
-export function calcHealthInsurance(input: HealthInput): HealthResult {
+export function calcHealthInsurance(input: HealthInput, base: Date = new Date()): HealthResult {
   const wage = Math.max(0, input.averageMonthlyWage);
   const health = floor10(wage * HEALTH_RATE_EMPLOYEE);
-  const longTermCare = floor10(health * LONG_TERM_CARE_RATE);
+  const longTermCare = floor10(health * longTermCareRateFor(base));
   const monthly = health + longTermCare;
 
   const enrolled = Math.max(0, Math.floor(input.enrolledMonths));

@@ -8,6 +8,7 @@ import {
   applyDeadline,
   calcHealthInsurance,
   daysUntil,
+  longTermCareRateFor,
 } from "@/lib/health-insurance";
 import { formatWon } from "@/lib/date";
 
@@ -100,7 +101,7 @@ export default function HealthCalculator() {
                   <dd>{formatWon(result.health)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted">장기요양보험료 (13.14%)</dt>
+                  <dt className="text-muted">장기요양보험료 (건강보험료의 {(longTermCareRateFor() * 100).toFixed(2)}%)</dt>
                   <dd>{formatWon(result.longTermCare)}</dd>
                 </div>
                 <div className="flex justify-between gap-4 font-bold">
