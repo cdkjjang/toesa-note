@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import FamilyLinks from "@/components/FamilyLinks";
 import { SITE_NAME } from "@/lib/site";
 

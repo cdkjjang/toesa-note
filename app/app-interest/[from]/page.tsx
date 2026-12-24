@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { SITE_NAME } from "@/lib/site";
 
 // 앱 수요 2주 검증용 도착 페이지 (2026-12-20 ~ 2027-01-03). 이 페이지의 조회수가 곧 "앱을 원한다"는 응답 수다.

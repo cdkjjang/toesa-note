@@ -1,7 +1,7 @@
 // 노트 홈 공통 보강 블록 — 상황별 안내 / 자주 묻는 질문 / 기준 관리 방식.
 // 홈은 방문자가 처음 보는 화면인데 도구 카드만 있으면 이 사이트가 무엇을 근거로
 // 어떻게 만들어졌는지 알 수 없다. FAQPage 구조화 데이터도 여기서 함께 출력한다.
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export interface HomeScenario {

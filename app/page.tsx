@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import AdSlot from "@/components/AdSlot";
 import HomeNotes from "@/components/HomeNotes";
 import { guides } from "@/lib/guides";

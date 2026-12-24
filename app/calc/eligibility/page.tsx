@@ -3,7 +3,7 @@ import CalcGuides from "@/components/CalcGuides";
 import NextStep from "@/components/NextStep";
 import AppInterest from "@/components/AppInterest";
 import RelatedTools from "@/components/RelatedTools";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import EligibilityCalculator from "@/components/EligibilityCalculator";
 import AdSlot from "@/components/AdSlot";
 import CalcNotes from "@/components/CalcNotes";

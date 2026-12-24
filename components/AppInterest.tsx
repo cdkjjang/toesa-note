@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 /**
  * "이 계산을 앱으로 받아 보시겠어요?" — 앱 수요 2주 검증용 (2026-12-20 ~ 2027-01-03).

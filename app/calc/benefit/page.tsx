@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CalcGuides from "@/components/CalcGuides";
 import NextStep from "@/components/NextStep";
 import RelatedTools from "@/components/RelatedTools";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import JobseekerCalculator from "@/components/JobseekerCalculator";
 import AdSlot from "@/components/AdSlot";
 import CalcNotes from "@/components/CalcNotes";

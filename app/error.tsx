@@ -1,6 +1,6 @@
 "use client"; // 오류 경계는 클라이언트 컴포넌트여야 한다
 
-import Link from "next/link";
+import Link from "@/components/AppLink";
 
 // 페이지를 그리다 오류가 나면 Next 기본 화면(영어) 대신 이 안내를 보여 준다(2026-11-20).
 // ⚠️ Next 16의 error.js는 `reset`이 아니라 `retry`를 넘긴다(node_modules/next/dist/docs 확인).
